@@ -211,6 +211,7 @@ Send the open proposal's id as `dateChangeId`: it is the `targetEntityId` of the
 - Finished bookings (cancelled, completed, expired, declined) are **read-only** — you can still fetch the transcript.
 - One message per second, at most 30 per minute and 500 per day (across all your chats). Above that you receive `429` with `Retry-After`.
 - Send plain text — attachment markers inside `text` are rejected.
+- **Sending a message marks the guest's messages as read** — when you fetched the messages first and the guest has not written since. A message that arrived after your last fetch stays unread, so nothing is missed. Use `/messages/read` for a conversation you read but do not answer.
 
 ---
 
@@ -241,6 +242,7 @@ A guest can ask you a question about a home before booking. These conversations 
 - Sending to a closed inquiry returns `409` `INQUIRY_CLOSED` with the `bookingId` to use instead.
 - An id that is not yours returns `404` `INQUIRY_NOT_FOUND`.
 - The same send limits as the booking chat apply, across all your chats.
+- **Your answer marks the guest's messages as read**, so the unread reminders stop — when you fetched the messages first and the guest has not written since. A message that arrived after your last fetch stays unread: fetch again and answer it. When `unread` is above 0 but `waitingForHost` is false (a question Livuma answered itself), call `/messages/read` to clear it.
 - The guest's name is their first name; email and phone number are never returned.
 
 ---
