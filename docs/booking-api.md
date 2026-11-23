@@ -177,6 +177,20 @@ The preview includes `cancellationTerms` from the same policy used by the dialog
 
 ---
 
+## Change the dates
+
+Before check-in either side can propose new dates (a checked-in stay can only be EXTENDED, and only by the guest — a host proposal there answers 409 `ACTION_NOT_AVAILABLE`); the **other** side accepts — a proposal is never applied by the party that made it. The agreed rate never changes, only how many nights or periods are billed. Dates are calendar days (`yyyy-MM-dd`).
+
+- **GET** `/api/v1/bookings/{id}/date-change/preview` — `?checkInDate=…&checkOutDate=…` — free, read-only: the new night count and the money that would move
+- **POST** `/api/v1/bookings/{id}/date-change` — `{ "checkInDate": "...", "checkOutDate": "...", "message": "..." }` — propose (check-out omitted only for an open-ended stay)
+- **POST** `/api/v1/bookings/{id}/date-change/accept` — `{ "dateChangeId": "..." }` — accept the guest's proposal; the dates move at once
+- **POST** `/api/v1/bookings/{id}/date-change/decline` — `{ "dateChangeId": "...", "reason": "..." }` — decline it (reason optional)
+- **POST** `/api/v1/bookings/{id}/date-change/withdraw` — `{ "dateChangeId": "..." }` — withdraw your own unanswered proposal
+
+Send the open proposal's id as `dateChangeId`: it is the `targetEntityId` of the `acceptDateChange` / `declineDateChange` / `withdrawDateChange` entry in `GET /api/v1/bookings/{id}/actions`.
+
+---
+
 ## 8. Chat with the guest
 
 - **GET** `/api/v1/bookings/{id}/messages` — `?limit=100&before=…` — newest page first, oldest-first within the page
@@ -189,6 +203,7 @@ The preview includes `cancellationTerms` from the same policy used by the dialog
 | `text` | Ready to display, in your account language. |
 | `attachments[]` | Images, videos and files, **in message order**. |
 | `hasMore` / `nextBefore` | Older messages exist — pass `nextBefore` back as `before`. |
+| `earlierConversation` | What guest and host wrote **before** the booking (see "Questions before a booking" below): `{ inquiryId, messages[] }`, on the first page only, `null` when the guest booked without asking. Nothing said before the booking is lost. |
 
 > **`nextBefore` is an opaque token.** Echo it back exactly; never build or parse one. A token that does not parse returns `400` rather than silently restarting from the newest page — which would loop your paging forever.
 
@@ -196,6 +211,37 @@ The preview includes `cancellationTerms` from the same policy used by the dialog
 - Finished bookings (cancelled, completed, expired, declined) are **read-only** — you can still fetch the transcript.
 - One message per second, at most 30 per minute and 500 per day (across all your chats). Above that you receive `429` with `Retry-After`.
 - Send plain text — attachment markers inside `text` are rejected.
+
+---
+
+## Questions before a booking (inquiries)
+
+A guest can ask you a question about a home before booking. These conversations are **inquiries**. Read and answer them here with the same key — the guest stays on Livuma and gets your answer in the chat.
+
+- **GET** `/api/v1/inquiries/summary` — `{ waiting, open, oldestWaitingSince }` — poll this; it is one cheap query
+- **GET** `/api/v1/inquiries` — `?status=waiting|all&listingId=…&page=1&pageSize=25` — waiting ones first, longest wait on top
+- **GET** `/api/v1/inquiries/{id}` — the guest, the stay they ask about, whether they wait for you
+- **GET** `/api/v1/inquiries/{id}/messages` — `?limit=100&before=…` — the whole conversation, both sides
+- **POST** `/api/v1/inquiries/{id}/messages` — `{ "text": "..." }` — your answer, max 2000 characters
+- **POST** `/api/v1/inquiries/{id}/messages/read` — clears your unread badge — and the reminder emails that follow it
+
+| Field | Meaning |
+|---|---|
+| `waitingForHost` | **Answer when this is true.** The guest wrote something you have not answered. It turns false when you answer, and stays false for a question Livuma answers itself (`answeredByLivuma`). |
+| `stay` | The stay the guest asks about: `rateType` (`daily` / `monthly` / `yearly`), `moveIn`, `moveOut`, `openEnded`, `viewFirst`, `guests`. `source: "selected"` — the guest chose it before asking, and it follows what they confirm in the chat. `"conversation"` — an older conversation with only what the guest said. |
+| `viewing` | A viewing you and the guest agreed in the chat: `date`, `from`, `to`. |
+| `messages[].sender` | `host` (you) or `guest`. Never Livuma. |
+| `messages[].livuma[]` | Livuma's notes on that message (`code`, `text`) — information for you, **never something to answer**. |
+| `messages[].masked` | A contact detail in the message was hidden (`🔒 ••••`). |
+| `chatOpen` / `bookingId` | Once the guest books, the inquiry closes and continues in that booking's chat ("Chat with the guest" above), whose transcript includes this conversation. |
+
+> **Contact details stay hidden until the guest books.** Phone numbers, email addresses and links are hidden in both directions — also in a message you send through the API; the response shows your message as it was stored. Answer the question here; for a viewing, ask the guest to book with "View first".
+
+- A typical loop: poll `/summary`; when `waiting` is above 0, list `?status=waiting`, read the messages, post your answer.
+- Sending to a closed inquiry returns `409` `INQUIRY_CLOSED` with the `bookingId` to use instead.
+- An id that is not yours returns `404` `INQUIRY_NOT_FOUND`.
+- The same send limits as the booking chat apply, across all your chats.
+- The guest's name is their first name; email and phone number are never returned.
 
 ---
 
@@ -213,10 +259,10 @@ Every failure is JSON and carries a stable `errorCode` — branch on that, never
 
 | Code | Meaning |
 |---|---|
-| `400` | Bad input — a missing decline/cancel reason, an unknown status or bucket, a malformed chat cursor. `VALIDATION_ERROR` · `BAD_REQUEST` |
+| `400` | Bad input — a missing decline/cancel reason, a missing `checkInDate` or `dateChangeId`, an unknown status or bucket, a malformed chat cursor. `VALIDATION_ERROR` · `BAD_REQUEST` (a refused date-change PREVIEW also answers 400, with its date-change code) |
 | `401` | Missing / invalid / revoked key, or API access disabled. `UNAUTHORIZED` |
 | `404` | No such booking, or not on one of your listings. `BOOKING_NOT_FOUND` |
-| `409` | The booking moved on, or a policy said no — re-read `/actions`. `ACTION_NOT_AVAILABLE` · `INVALID_BOOKING_STATUS` · `HOST_NOT_PAYOUT_READY` · `POLICY_DENIED` |
+| `409` | The booking moved on, or a policy said no — re-read `/actions`. `ACTION_NOT_AVAILABLE` · `INVALID_BOOKING_STATUS` · `HOST_NOT_PAYOUT_READY` · `POLICY_DENIED` · date changes: `DATE_CHANGE_NOT_ALLOWED` · `DATE_CHANGE_ALREADY_OPEN` · `DATE_CHANGE_NOT_FOUND` · `DATE_CHANGE_EXPIRED` · `DATE_CHANGE_STALE` · `DATE_CHANGE_EXCEEDS_HOLD` · `DATE_CHANGE_NOT_SUPPORTED_FOR_RATE_TYPE` · `DATE_CHANGE_WOULD_INCREASE_GUEST_TOTAL` · `DATE_CHANGE_BELOW_MINIMUM_AMOUNT` |
 | `429` | Rate limit — wait `Retry-After` seconds. `RATE_LIMITED` |
 | `502` | Our payment provider failed — safe to retry later. `PROVIDER_ERROR` |
 | `500` | Unexpected failure, always JSON. Quote the `traceId` to support. `INTERNAL_ERROR` |
