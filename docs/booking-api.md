@@ -228,7 +228,7 @@ A guest can ask you a question about a home before booking. These conversations 
 
 | Field | Meaning |
 |---|---|
-| `waitingForHost` | **Answer when this is true.** The guest wrote something you have not answered. It turns false when you answer, and stays false for a question Livuma answers itself (`answeredByLivuma`). |
+| `waitingForHost` | **Answer when this is true.** The guest wrote something you have not answered. It turns false when you answer. When Livuma's assistant already explained how Livuma works, the message says so (`answeredByLivuma`) — answer the rest, the part about your home. |
 | `stay` | The stay the guest asks about: `rateType` (`daily` / `monthly` / `yearly`), `moveIn`, `moveOut`, `openEnded`, `viewFirst`, `guests`. `source: "selected"` — the guest chose it before asking, and it follows what they confirm in the chat. `"conversation"` — an older conversation with only what the guest said. |
 | `viewing` | A viewing you and the guest agreed in the chat: `date`, `from`, `to`. |
 | `messages[].sender` | `host` (you) or `guest`. Never Livuma. |
