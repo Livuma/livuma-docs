@@ -199,7 +199,7 @@ Send the open proposal's id as `dateChangeId`: it is the `targetEntityId` of the
 
 | Field | Meaning |
 |---|---|
-| `sender` | `host` (you), `guest`, or `system` (Livuma). |
+| `sender` | `host` (you), `guest`, or `system` (Livuma). A `system` message is either a step of the booking (sent, approved, a payment, a date change, a cancellation, a refund) or, with `code` `ChatAssistant_Answer`, Livuma's short answer to a question you or the guest asked about how Livuma works — no need to answer that part again. |
 | `text` | Ready to display, in your account language. |
 | `attachments[]` | Images, videos and files, **in message order**. |
 | `hasMore` / `nextBefore` | Older messages exist — pass `nextBefore` back as `before`. |
