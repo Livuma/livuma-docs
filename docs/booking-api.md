@@ -14,7 +14,7 @@ Every request carries a server-computed `respondBy` and `secondsRemaining` — n
 
 Exactly the same key as the [Listing API](listing-api.md) — one key covers both.
 
-1. Livuma support enables **API access** for your account — contact us on [WhatsApp](https://wa.me/6281775235276).
+1. Livuma support enables **API access** for your account — contact us on [WhatsApp](https://wa.me/6281139615636).
 2. Log in at livuma.com and open **Profile → Security → API Access**.
 3. Click **Generate API key**. The key looks like `livuma_sk_…` and is shown **only once** — store it in a secrets manager, never in source code.
 
@@ -296,4 +296,4 @@ Platform fee and VAT are deducted from *your payout*, never added to the guest's
 
 ---
 
-Questions? We're happy to help — [WhatsApp support](https://wa.me/6281775235276) · [livuma.com](https://livuma.com)
+Questions? We're happy to help — [WhatsApp support](https://wa.me/6281139615636) · [livuma.com](https://livuma.com)

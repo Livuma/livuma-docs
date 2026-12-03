@@ -27,7 +27,7 @@ For most integrations the fix is one line: add `"residentialLeaseConfirmed": tru
 
 ## 1. Get access
 
-1. Livuma support enables **API access** for your account — contact us on [WhatsApp](https://wa.me/6281775235276).
+1. Livuma support enables **API access** for your account — contact us on [WhatsApp](https://wa.me/6281139615636).
 2. Log in at livuma.com and open **Profile → Security → API Access**.
 3. Click **Generate API key**. The key looks like `livuma_sk_…` and is shown **only once** — store it in a secrets manager, never in source code.
 4. You can **Regenerate** (the old key stops working immediately) or **Revoke** the key there at any time.
@@ -252,4 +252,4 @@ Two kinds of value, and only one carries a time zone:
 
 ---
 
-Questions? We're happy to help — [WhatsApp support](https://wa.me/6281775235276) · [livuma.com](https://livuma.com)
+Questions? We're happy to help — [WhatsApp support](https://wa.me/6281139615636) · [livuma.com](https://livuma.com)
