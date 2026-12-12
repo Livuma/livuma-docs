@@ -208,6 +208,7 @@ Send the open proposal's id as `dateChangeId`: it is the `targetEntityId` of the
 > **`nextBefore` is an opaque token.** Echo it back exactly; never build or parse one. A token that does not parse returns `400` rather than silently restarting from the newest page — which would loop your paging forever.
 
 - Chat opens as soon as the guest has secured the booking with a card hold or bank transfer; older-style requests open it when you approve. Sending before that returns `409`.
+- Until you approve the booking, phone numbers, email addresses, links and the home's name and exact address are hidden (`🔒 ••••`) in both directions; the response shows your message as it was stored.
 - Finished bookings (cancelled, completed, expired, declined) are **read-only** — you can still fetch the transcript.
 - One message per second, at most 30 per minute and 500 per day (across all your chats). Above that you receive `429` with `Retry-After`.
 - Send plain text — attachment markers inside `text` are rejected.
@@ -236,7 +237,7 @@ A guest can ask you a question about a home before booking. These conversations 
 | `messages[].masked` | A contact detail in the message was hidden (`🔒 ••••`). |
 | `chatOpen` / `bookingId` | Once the guest books, the inquiry closes and continues in that booking's chat ("Chat with the guest" above), whose transcript includes this conversation. |
 
-> **Contact details stay hidden until the guest books.** Phone numbers, email addresses and links are hidden in both directions — also in a message you send through the API; the response shows your message as it was stored. Answer the question here; for a viewing, ask the guest to book with "View first".
+> **Contact details stay hidden until you approve the guest's booking.** Phone numbers, email addresses and links are hidden in both directions — also in a message you send through the API; the response shows your message as it was stored. Answer the question here; for a viewing, ask the guest to book with "View first".
 
 - A typical loop: poll `/summary`; when `waiting` is above 0, list `?status=waiting`, read the messages, post your answer.
 - Sending to a closed inquiry returns `409` `INQUIRY_CLOSED` with the `bookingId` to use instead.
