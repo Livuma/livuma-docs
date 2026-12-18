@@ -195,7 +195,7 @@ All fields are optional in the JSON (updates change only what you send). “Requ
 | `sizeInAre`, `zoning`, `accessRoadInfo` | — | Land details. |
 | `electricityAvailable`, `waterAvailable`, `soilTestDone`, `waterTestDone`, `topographyTestDone` | bool | Land flags. |
 | `hasPool`, `hasGarden`, `hasAC`, `isPetFriendly`, `hasParking`, `hasWiFi`, `hasSecurity`, `hasDedicatedWorkspace`, `hasEquippedKitchen` | bool | Amenities. |
-| `cleaningIncluded`, `poolServiceIncluded`, `gardenerIncluded` | bool | Included services. |
+| `cleaningIncluded`, `poolServiceIncluded`, `gardenerIncluded` | bool | Included services. Rentals only: saving a sale listing sets them to `false`. |
 
 ---
 
