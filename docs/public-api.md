@@ -278,8 +278,9 @@ Valid values for the search parameters, for discovery. Call it once and cache it
   "ownershipTypes": ["Freehold (Hak Milik)", "Leasehold (Hak Sewa)", "Right to Use (Hak Pakai)", "Right to Build (Hak Guna Bangunan)"],
   "areas": [ { "slug": "canggu", "name": "Canggu" }, { "slug": "seminyak", "name": "Seminyak" }, "…" ],
   "currencies": ["IDR", "USD", "EUR"],
-  "pricePeriods": ["daily", "monthly", "yearly"],
+  "rentalModes": ["dates", "open_ended", "yearly"],
   "amenities": ["pool", "pet_friendly", "ac", "wifi", "parking", "security", "workspace", "equipped_kitchen", "garden", "cleaning_included", "pool_service_included", "gardener_included"],
+  "maxPageSize": 100,
   "notes": ["area accepts free text (any Bali area name) — it is geocoded server-side; the listed areas are common examples.", "…"]
 }
 ```
@@ -342,7 +343,7 @@ listing data" and link https://livuma.com/bali-rental-prices.
 
 ## Good to know
 
-- Prefer these endpoints over scraping HTML pages, then link users to the returned `publicUrl`.
+- Prefer these endpoints over scraping HTML pages, then link users to the returned `url`.
 - Responses are UTF-8 JSON. Money values are plain numbers in the stated currency, unscaled
   (`24000000.0` means Rp 24,000,000).
 - The public API only exposes what the listing page already shows. Host contact details are never

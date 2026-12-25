@@ -8,6 +8,9 @@ web scraping.
 |---|---|
 | Endpoint | `https://livuma.com/mcp` |
 | Transport | Streamable HTTP, stateless (no session to keep alive) |
+| Protocol versions | `2026-07-28` and every earlier version back to `2024-11-05` |
+| Discovery | Server Card at `https://livuma.com/mcp/server-card`, listed in `https://livuma.com/.well-known/ai-catalog.json` |
+| Browser clients | Allowed from any origin (CORS), without credentials |
 | Authentication | None |
 | Server name | `livuma` (title: "Livuma Homes Market — Bali rental & property search") |
 | MCP Registry | `com.livuma/homes` in the [official MCP Registry](https://registry.modelcontextprotocol.io) |
@@ -17,6 +20,13 @@ web scraping.
 
 The tools wrap the same query layer as the REST API, so parameters, values and results match
 `https://livuma.com/api/public`.
+
+**Results.** Every tool publishes an output schema. A result comes as `structuredContent` that matches
+it, and as the same JSON in a text block for clients that read only text. Fields without a value are
+left out. When there is no result (an unknown listing, a parameter mistake), the answer has
+`isError: true` and a text block with `{ "error": "…" }`.
+
+**Caching.** `tools/list` may be cached for one hour (`ttlMs`, `cacheScope: "public"`).
 
 ## Tools
 
@@ -233,10 +243,10 @@ curl -s https://livuma.com/mcp \
 
 ## Guidance for assistants
 
-- Prefer the tools over scraping livuma.com, then link the user to `publicUrl` to view details and
+- Prefer the tools over scraping livuma.com, then link the user to `url` to view details and
   submit a booking request.
-- Price bounds must be in the unit of `pricePeriod`. A "30 million a month" budget is
-  `maxPrice: 30000000, currency: "IDR", pricePeriod: "monthly"`.
+- Price bounds compare against the price shown for the search. A "30 million a month" budget is
+  `maxPrice: 30000000, currency: "IDR"` without dates; with dates it is the total for the stay.
 - When the user has dates, pass `checkInDate` and `checkOutDate` so results carry the exact stay
   total and honour minimum stays.
 - Livuma's own plain-language description for AI assistants is at https://livuma.com/llms.txt.

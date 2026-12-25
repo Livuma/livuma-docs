@@ -5,9 +5,9 @@ Standard library only. Python 3.9+.
     from livuma_public_api import LivumaPublicApi
     api = LivumaPublicApi()
     result = api.search_listings(offer="rent", property_type="villa", area="canggu",
-                                 max_price=30_000_000, currency="IDR", price_period="monthly")
+                                 max_price=30_000_000, currency="IDR")
     for item in result["items"]:
-        print(item["title"], item["publicUrl"])
+        print(item["title"], item["url"])
 
 Rate limit: 60 requests per minute per IP. The client raises RateLimited on HTTP 429.
 Licence: MIT (see ../LICENSE).
@@ -48,7 +48,7 @@ class LivumaPublicApi:
     def search_listings(self, **params):
         """GET /listings/search. Parameter names are snake_case as in the docs
         (offer, property_type, ownership_type, area, area_radius_km, lat, lng, min_price,
-        max_price, currency, price_period, check_in, check_out, min_rooms, amenities,
+        max_price, currency, rental_mode, check_in, check_out, min_rooms, amenities,
         page, page_size, exclude_ids). Lists are joined with commas."""
         return self._get("/listings/search", params)
 
@@ -100,13 +100,13 @@ def _demo():
 
     result = api.search_listings(
         offer="rent", property_type="villa", area="canggu", min_rooms=2,
-        max_price=30_000_000, currency="IDR", price_period="monthly", page_size=3,
+        max_price=30_000_000, currency="IDR", page_size=3,
     )
     print(f"\n{result['total']} villas match; first {len(result['items'])}:")
     for item in result["items"]:
-        monthly = item.get("priceMonthlyIdr")
-        price = f"Rp {monthly:,.0f}/month" if monthly else "price on request"
-        print(f"  {item['title']}  {price}  {item['publicUrl']}")
+        price = item.get("price")
+        label = f"{price['currency']} {price['amount']:,.0f} ({price['period']})" if price else "price on request"
+        print(f"  {item['title']}  {label}  {item['url']}")
 
     stats = api.market_stats()
     canggu = next((r for r in stats["longTermRentals"] if r["areaSlug"] == "canggu"), None)

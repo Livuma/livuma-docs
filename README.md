@@ -29,7 +29,7 @@ dependency-free Python client, and MCP client configuration snippets.
 Search two-bedroom villas in Canggu under Rp 30,000,000 a month, no key needed:
 
 ```bash
-curl "https://livuma.com/api/public/listings/search?offer=rent&property_type=villa&area=canggu&max_price=30000000&price_period=monthly&min_rooms=2"
+curl "https://livuma.com/api/public/listings/search?offer=rent&property_type=villa&area=canggu&max_price=30000000&min_rooms=2"
 ```
 
 Give Claude Code the same search as a tool:
@@ -38,7 +38,7 @@ Give Claude Code the same search as a tool:
 claude mcp add --transport http livuma https://livuma.com/mcp
 ```
 
-Every result carries a `publicUrl` on livuma.com. Booking requests are always made there by the
+Every result carries a `url` on livuma.com. Booking requests are always made there by the
 user; the public interfaces are read-only.
 
 ## Related
