@@ -97,7 +97,8 @@ livuma.com.
       "reviewCount": 12,
       "amenities": ["pool", "wifi", "parking"],
       "isBookable": true,
-      "hostIsVerified": true
+      "hostIsVerified": true,
+      "isFeatured": false
     }
   ],
   "page": 1,
@@ -120,6 +121,8 @@ Notes on the item shape:
 - `imageUrl` is the listing's primary photo, as the website itself renders it.
 - `isBookable` is `false` when the listing is discovery-only right now — a sales listing, or a host
   who has not finished activating their payout account. Do not promise a booking for one.
+- `isFeatured` is `true` when Livuma picked the listing to be shown first; featured listings come
+  before all other results. This is not paid placement, and hosts cannot buy a position.
 - `amenities` lists the amenity names the listing actually has, using the same vocabulary you
   filter with.
 - `averageRating` (1 to 5) and `reviewCount` come from verified, platform-booked stays only.

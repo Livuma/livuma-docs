@@ -40,7 +40,10 @@ Each item includes `id` (GUID), `publicId`, `url` (the canonical link to send th
 `title`, `area`, `latitude`/`longitude`, `imageUrl` (the listing's primary photo), `price`
 (the price for *this* search — the stay total when dates are given, otherwise the per-period
 rate), `rates` (the host's published rates and minimum stays), `bedrooms`, `bathrooms`,
-`amenities`, `averageRating`, `reviewCount` and `isBookable`.
+`amenities`, `averageRating`, `reviewCount`, `isBookable` and `isFeatured`.
+
+`isFeatured: true` means Livuma picked the listing to be shown first; featured listings come before
+all other results. This is not paid placement, and hosts cannot buy a position.
 
 `isBookable: false` means the listing is discovery-only right now — a sales listing, or a host who
 has not finished activating their payout account. Do not promise a booking for one.
