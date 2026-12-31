@@ -2,9 +2,9 @@
 
 See and answer the booking requests on your listings programmatically — the same approve, decline, cancel and chat actions as your Livuma dashboard, driven by the same booking engine.
 
-## Read this first — the 24-hour clock
+## Read this first — the response deadline
 
-A guest's booking request **expires if you do not answer within 24 hours**. Preventing that is the whole reason to integrate, so build the polling loop (step 3) before anything else.
+A guest's booking request **expires if you do not answer in time**: usually within 48 hours, and within 24 hours when the guest moves in less than 3 days from now. Preventing that is the whole reason to integrate, so build the polling loop (step 3) before anything else.
 
 Every request carries a server-computed `respondBy` and `secondsRemaining` — never derive the deadline yourself from `createdAt`.
 

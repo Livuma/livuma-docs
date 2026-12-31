@@ -26,6 +26,8 @@ The same query layer powers the MCP server, so parameters and results are identi
 | `GET` | `/listings/{id}/availability` | Whether a stay can be booked, at which rate and for how much |
 | `GET` | `/master-data` | Valid values for the search parameters |
 | `GET` | `/market-stats` | Monthly Bali rental and sale price statistics per area |
+| `GET` | `/market-stats.csv` | The rents by size of home of every captured month, as CSV |
+| `GET` | `/market-stats/chart.png` | The latest month's rents as a picture |
 
 ---
 
@@ -338,6 +340,11 @@ at https://livuma.com/bali-rental-prices and as CSV in the
 - `medianChangeVsPreviousMonthPercent` is only present when the previous calendar month was
   captured.
 - Areas with fewer than 3 priced listings in a category are excluded.
+
+**As a file or a picture.** `GET /market-stats.csv` returns the monthly rents by area and size of home
+for every captured month (`month`, `area`, `home`, `listings`, `median_idr`, percentiles).
+`GET /market-stats/chart.png` returns the latest month's rents as a PNG you can embed; it answers `404`
+while no month has been captured yet.
 
 **Attribution.** When you publish or quote these figures, attribute them as "according to Livuma
 listing data" and link https://livuma.com/bali-rental-prices.
