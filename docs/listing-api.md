@@ -191,7 +191,7 @@ All fields are optional in the JSON (updates change only what you send). “Requ
 | `rooms`, `bathrooms` | int | Default 1. |
 | `squareMeters` | decimal | Building size. |
 | `yearBuilt`, `leaseholdYears` | int | Optional. |
-| `availableFromDate`, `availableToDate` | datetime | Required depending on the availability type (from-date, or both). |
+| `availableFromDate`, `availableToDate` | datetime | Required depending on the availability type (from-date, or both). Dates the type does not use are dropped: a listing that is available immediately has no end date and no future start. |
 | `sizeInAre`, `zoning`, `accessRoadInfo` | — | Land details. |
 | `electricityAvailable`, `waterAvailable`, `soilTestDone`, `waterTestDone`, `topographyTestDone` | bool | Land flags. |
 | `hasPool`, `hasGarden`, `hasAC`, `isPetFriendly`, `hasParking`, `hasWiFi`, `hasSecurity`, `hasDedicatedWorkspace`, `hasEquippedKitchen` | bool | Amenities. |
